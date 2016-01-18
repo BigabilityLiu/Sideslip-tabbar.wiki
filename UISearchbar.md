@@ -54,15 +54,25 @@ func updateSearchResultsForSearchController(searchController: UISearchController
 ```swift
 func initSearchController(){
         //1
-        let searchController: UISearchController!
+        
         let searchResultsController = ResultsTableViewController()
         searchResultsController.originalArray = items
         searchController = UISearchController(searchResultsController: searchResultsController)
         searchController.searchResultsUpdater = searchResultsController
+        
         //2
+        searchController.hidesNavigationBarDuringPresentation = true
+        searchController.dimsBackgroundDuringPresentation = true
+        //3
         let searchBar = searchController.searchBar
         self.tableView.tableHeaderView = searchBar
         searchBar.sizeToFit()
+        //4
+        //把取消按钮的文本从cancel改成取消
+        searchBar.setShowsCancelButton(true, animated: true)
+        let button = searchBar.valueForKey("cancelButton")
+        button?.setTitle("取消", forState: .Normal)
+        searchBar.setShowsCancelButton(false, animated: true)
     }
 ```
 1. 找到刚才的结果控制器并关联，把items数组数据传递过去
@@ -93,3 +103,4 @@ func initSearchController(){
         self.tableView.reloadData()
     }
 ```
+设置tableView的dataSource和Delegate，此处不放代码
