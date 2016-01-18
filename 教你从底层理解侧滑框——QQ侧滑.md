@@ -1,2 +1,0 @@
-## 原理
-虽然iOS有很多控件，但是其实都是通过一些相同的底层控件叠加形成的，比如，UIImageView是绘制一个UIView然后改变一下背景图片，UILabel是在UIView上绘制了一层文字，UIButton是在UILabel上加了一个UIControll等等。而侧滑视图的底层机制是什么样的呢。
